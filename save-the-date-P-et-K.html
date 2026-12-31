@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Save the Date · Katty &amp; Paul</title>
+
+<style>
+
+/* =================== POLICE ET COULEURS =================== */
+
+@font-face{
+  font-family:"LittleDaysLocal";
+  src:url("Little days.ttf") format("truetype");
+  font-display:swap;
+}
+
+:root{
+  --rose:#C9899D;
+  --rose-fonce:#92536A;
+  --encre:#383037;
+  --blanc-translucide:rgba(255,255,255,.82);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html, body{
+  min-height:100%;
+}
+
+body{
+  margin:0;
+  color:var(--encre);
+  font-family:"LittleDaysLocal", Georgia, serif;
+  font-size:19px;
+  line-height:1.55;
+
+  background-color:#cdd8cf;
+  background-image:url("monet.jpg");
+  background-position:center;
+  background-size:cover;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+
+  overflow-x:hidden;
+}
+
+body.accueil{
+  overflow:hidden;
+}
+
+button, a.action{
+  font:inherit;
+}
+
+button:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--rose-fonce);
+  outline-offset:5px;
+}
+
+/* =================== COEUR CLIQUABLE =================== */
+
+#heartScreen{
+  position:fixed;
+  inset:0;
+  background:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+  padding:24px;
+  text-align:center;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+
+#heartScreen.disappear{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+#heartScreen h2{
+  margin:0 0 30px;
+  font-size:clamp(24px, 4vw, 32px);
+  color:#333;
+  font-weight:normal;
+}
+
+#heartButton{
+  background:transparent;
+  border:none;
+  padding:0;
+  cursor:pointer;
+  width:clamp(150px, 45vw, 220px);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .3s ease;
+}
+
+#heartButton svg{
+  width:100%;
+  height:auto;
+  display:block;
+  overflow:visible;
+  animation:heartbeat 1.8s ease-in-out infinite;
+  filter:drop-shadow(0 10px 20px rgba(201,137,157,.22));
+}
+
+#heartButton:hover{
+  transform:scale(1.12);
+}
+
+#heartButton:active{
+  transform:scale(.92);
+}
+
+@keyframes heartbeat{
+
+  0%, 40%, 80%, 100%{
+    transform:scale(1);
+  }
+
+  20%{
+    transform:scale(1.07);
+  }
+
+  60%{
+    transform:scale(1.04);
+  }
+
+}
+
+/* Texte sous le coeur */
+
+.heartInstruction{
+  margin:28px 0 0;
+  color:var(--rose-fonce);
+  font-size:22px;
+}
+
+/* Signature Katty et Paul */
+
+.heartSignature{
+  margin:8px 0 0;
+  font-size:16px;
+  color:#777;
+  text-align:center;
+}
+
+/* =================== SITE PRINCIPAL =================== */
+
+#mainSite[hidden]{
+  display:none;
+}
+
+#mainSite.visible{
+  animation:siteAppear .9s ease forwards;
+}
+
+@keyframes siteAppear{
+
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+
+}
+
+.wrap{
+  position:relative;
+  max-width:1000px;
+  margin:auto;
+  padding:36px 30px;
+}
+
+/* =================== BLOCS BLANCS SANS BORDURE =================== */
+
+.card{
+  background:var(--blanc-translucide);
+  border:none;
+  padding:28px;
+  border-radius:22px;
+  margin-top:20px;
+  box-shadow:none;
+}
+
+.card h2{
+  font-size:clamp(25px, 3.2vw, 33px);
+  font-weight:normal;
+  margin:0 0 12px;
+}
+
+.card p{
+  margin:0 0 14px;
+}
+
+.card p:last-child{
+  margin-bottom:0;
+}
+
+/* =================== ANNONCE DU MARIAGE =================== */
+
+/* Premier bloc entièrement transparent */
+
+.announcement{
+  margin-top:0;
+  text-align:center;
+  padding:clamp(28px, 6vw, 58px) 24px;
+
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+
+/* Prénoms */
+
+.bigTitle{
+  margin:0;
+  font-size:clamp(42px, 8vw, 82px);
+  line-height:1.12;
+  font-weight:900;
+  color:white;
+}
+
+/* Texte d'annonce */
+
+.announcementText{
+  margin:20px 0 8px!important;
+  font-size:clamp(22px, 3vw, 30px);
+  font-weight:900;
+  color:white;
+}
+
+/* Date du mariage */
+
+.weddingDate{
+  display:block;
+  font-size:clamp(32px, 6vw, 58px);
+  line-height:1.2;
+  margin:12px 0;
+  font-weight:900;
+  color:white;
+}
+
+/* Lieu du mariage */
+
+.weddingLocation{
+  font-size:clamp(22px, 3vw, 30px);
+  margin:0 0 24px!important;
+  font-weight:900;
+  color:white;
+}
+
+/* Ecritures blanches et grasses avec une ombre légère */
+
+.announcement h1,
+.announcement p,
+.announcement .weddingDate,
+.announcement .weddingLocation{
+  color:#ffffff;
+  font-weight:900;
+
+  text-shadow:
+    0 2px 4px rgba(0,0,0,.25),
+    0 3px 8px rgba(0,0,0,.15);
+}
+
+/* Disposition des boutons */
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:22px;
+}
+
+/* =================== BOUTONS =================== */
+
+button:not(#heartButton),
+a.action{
+  padding:10px 18px;
+  border-radius:14px;
+  border:none;
+  background:var(--rose-fonce);
+  color:white;
+  font-size:18px;
+  line-height:1.35;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  transition:background .2s ease, transform .2s ease;
+}
+
+button:not(#heartButton):hover,
+a.action:hover{
+  background:#794559;
+  transform:translateY(-1px);
+}
+
+/* Bouton musique */
+
+.announcement button.secondary{
+  background:var(--rose-fonce);
+  color:white;
+}
+
+.announcement button.secondary:hover{
+  background:#794559;
+}
+
+/* =================== COMPTEURS =================== */
+
+.counterCard{
+  text-align:center;
+}
+
+.counter{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:12px;
+  max-width:630px;
+  margin:20px auto 0;
+}
+
+/* Cases des compteurs sans bordure */
+
+.chip{
+  background:rgba(255,255,255,.75);
+  border:none;
+  padding:15px 6px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.chip b{
+  display:block;
+  color:var(--rose-fonce);
+  font-size:clamp(25px, 4vw, 38px);
+  line-height:1.2;
+  font-weight:normal;
+  font-variant-numeric:tabular-nums;
+}
+
+.chip span{
+  font-size:17px;
+}
+
+#countdownMessage{
+  margin-top:14px;
+}
+
+/* =================== CONTACT =================== */
+
+.contact{
+  text-align:center;
+}
+
+.contact p{
+  max-width:700px;
+  margin:0 auto 15px;
+}
+
+.emails a{
+  color:var(--rose-fonce);
+  overflow-wrap:anywhere;
+  text-underline-offset:3px;
+}
+
+/* =================== GALERIE =================== */
+
+.nousDeux{
+  text-align:center;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  align-items:start;
+}
+
+.gallery img{
+  width:100%;
+  height:auto;
+  border-radius:16px;
+  display:block;
+  border:none;
+}
+
+.gallery img[hidden]{
+  display:none;
+}
+
+#galleryEmpty{
+  text-align:center;
+  color:#665d62;
+}
+
+/* =================== COEURS FLOTTANTS =================== */
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.heart{
+  position:absolute;
+  width:14px;
+  height:14px;
+  transform:rotate(45deg);
+  animation:float 9s linear forwards;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:inherit;
+}
+
+.heart::before{
+  left:-7px;
+  top:0;
+}
+
+.heart::after{
+  top:-7px;
+  left:0;
+}
+
+@keyframes float{
+
+  from{
+    opacity:.75;
+  }
+
+  to{
+    transform:translateY(-120vh) rotate(45deg);
+    opacity:0;
+  }
+
+}
+
+/* =================== SIGNATURE FINALE SANS FOND =================== */
+
+footer{
+  text-align:center;
+  margin-top:24px;
+  padding:12px;
+
+  background:transparent;
+  border:none;
+  box-shadow:none;
+
+  color:#ffffff;
+  font-size:18px;
+  font-weight:700;
+
+  text-shadow:
+    0 2px 4px rgba(0,0,0,.25);
+}
+
+/* =================== ADAPTATION MOBILE =================== */
+
+@media (max-width:600px){
+
+  body{
+    background-attachment:scroll;
+  }
+
+  .wrap{
+    padding:18px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  .announcement{
+    padding:36px 18px;
+  }
+
+  .counter{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .actions{
+    gap:10px;
+  }
+
+  .actions > *{
+    max-width:100%;
+  }
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+  #heartButton svg,
+  #mainSite.visible{
+    animation:none;
+  }
+
+  #heartScreen,
+  #heartButton,
+  button,
+  a.action{
+    transition:none;
+  }
+
+  .heart{
+    display:none;
+  }
+
+}
+
+</style>
+</head>
+
+<body class="accueil">
+
+<!-- =================== COEUR CLIQUABLE =================== -->
+
+<div id="heartScreen">
+
+  <h2>Nous avons une grande nouvelle :</h2>
+
+  <button id="heartButton"
+          type="button"
+          aria-label="Ouvrir notre Save the Date">
+
+    <svg viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+      <path
+        d="M50 88
+           C42 81,8 59,8 32
+           C8 8,36 2,50 23
+           C64 2,92 8,92 32
+           C92 59,58 81,50 88 Z"
+        fill="#C9899D"
+      />
+
+    </svg>
+
+  </button>
+
+  <p class="heartInstruction">
+    Clique sur le cœur
+  </p>
+
+  <p class="heartSignature">
+    codé avec amour - Katty et Paul
+  </p>
+
+</div>
+
+<!-- =================== SITE PRINCIPAL =================== -->
+
+<main id="mainSite" hidden>
+
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <!-- =================== ANNONCE DU MARIAGE =================== -->
+
+    <header class="card announcement">
+
+      <h1 class="bigTitle" id="pageTitle" tabindex="-1">
+        Katty &amp; Paul
+      </h1>
+
+      <p class="announcementText">
+        Nous nous marions ! 
+      </p>
+
+      <time class="weddingDate" datetime="2027-06-12">
+        Le 12 juin 2027
+      </time>
+
+      <p class="weddingLocation">
+        à Quimperlé
+      </p>
+
+     
+
+      <div class="actions">
+
+        <button id="btnCalendar" type="button">
+          Ajouter la date à mon calendrier
+        </button>
+
+        <a class="action"
+           href="mailto:kbardouil@gmail.com,paullgasnier@gmail.com?subject=Mariage%20Katty%20et%20Paul">
+          Nous contacter
+        </a>
+
+        <button id="btnMusic"
+                type="button"
+                class="secondary"
+                aria-pressed="false">
+          Musique
+        </button>
+
+      </div>
+
+      <p id="musicStatus" role="status" hidden></p>
+
+    </header>
+
+    <!-- =================== COMPTE A REBOURS MARIAGE =================== -->
+
+    <section class="card counterCard">
+
+      <h2>Plus que…</h2>
+
+      <div class="counter"
+           aria-label="Compte à rebours avant le mariage"
+           id="weddingCounter">
+
+        <div class="chip">
+          <b id="weddingDays">0</b>
+          <span>jours</span>
+        </div>
+
+        <div class="chip">
+          <b id="weddingHours">00</b>
+          <span>heures</span>
+        </div>
+
+        <div class="chip">
+          <b id="weddingMins">00</b>
+          <span>minutes</span>
+        </div>
+
+        <div class="chip">
+          <b id="weddingSecs">00</b>
+          <span>secondes</span>
+        </div>
+
+      </div>
+
+      <p id="countdownMessage">
+        avant le grand jour !
+      </p>
+
+    </section>
+
+    <!-- =================== INFORMATIONS POUR LES INVITES =================== -->
+
+    <section class="card contact">
+
+      <h2>Petit mot pour nos chers nos invités</h2>
+
+      <p>
+        Les invitations arrivent bientôt mais en attendant, vous pouvez nous
+        contacter pour toute question ou précision (accompagnants, enfants, transports, logements...)
+      </p>
+
+      <p>
+        Merci de nous confirmer également vos adresses postales
+        afin que nous puissions vous envoyer les invitations au bon endroit !
+      </p>
+
+      <p>
+        Veuillez nous contacter de préférence par e-mail en indiquant
+        les adresses suivantes dans les destinataires :
+      </p>
+
+      <p class="emails">
+
+        <a href="mailto:kbardouil@gmail.com,paullgasnier@gmail.com?subject=Mariage%20Katty%20et%20Paul">
+          kbardouil@gmail.com
+        </a>
+
+        <br>
+
+        <a href="mailto:kbardouil@gmail.com,paullgasnier@gmail.com?subject=Mariage%20Katty%20et%20Paul">
+          paullgasnier@gmail.com
+        </a>
+
+      </p>
+
+      <div class="actions">
+
+        <a class="action"
+           href="mailto:kbardouil@gmail.com,paullgasnier@gmail.com?subject=Mariage%20Katty%20et%20Paul">
+          Nous écrire
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- =================== COMPTEUR DEPUIS NOTRE RENCONTRE =================== -->
+
+    <section class="card counterCard">
+
+      <h2>Notre compteur depuis notre rencontre le 25 août 2021</h2>
+
+  
+
+      <div class="counter"
+           aria-label="Temps depuis notre rencontre">
+
+        <div class="chip">
+          <b id="days">0</b>
+          <span>jours</span>
+        </div>
+
+        <div class="chip">
+          <b id="hours">00</b>
+          <span>heures</span>
+        </div>
+
+        <div class="chip">
+          <b id="mins">00</b>
+          <span>minutes</span>
+        </div>
+
+        <div class="chip">
+          <b id="secs">00</b>
+          <span>secondes</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =================== GALERIE PHOTOS =================== -->
+
+    <section class="card">
+
+  
+
+      <div class="gallery" id="gallery">
+
+        <img src="photo1.jpg" alt="Souvenir 1" loading="lazy" decoding="async">
+        <img src="photo2.jpg" alt="Souvenir 2" loading="lazy" decoding="async">
+        <img src="photo3.jpg" alt="Souvenir 3" loading="lazy" decoding="async">
+        <img src="photo4.jpg" alt="Souvenir 4" loading="lazy" decoding="async">
+        <img src="photo5.jpg" alt="Souvenir 5" loading="lazy" decoding="async">
+        <img src="photo6.jpg" alt="Souvenir 6" loading="lazy" decoding="async">
+        <img src="photo7.jpg" alt="Souvenir 7" loading="lazy" decoding="async">
+        <img src="photo8.jpg" alt="Souvenir 8" loading="lazy" decoding="async">
+        <img src="photo9.jpg" alt="Souvenir 9" loading="lazy" decoding="async">
+        <img src="photo10.jpg" alt="Souvenir 10" loading="lazy" decoding="async">
+        <img src="photo11.jpg" alt="Souvenir 11" loading="lazy" decoding="async">
+        <img src="photo12.jpg" alt="Souvenir 12" loading="lazy" decoding="async">
+        <img src="photo13.jpg" alt="Souvenir 13" loading="lazy" decoding="async">
+        <img src="photo14.jpg" alt="Souvenir 14" loading="lazy" decoding="async">
+        <img src="photo15.jpg" alt="Souvenir 15" loading="lazy" decoding="async">
+        <img src="photo16.jpg" alt="Souvenir 16" loading="lazy" decoding="async">
+        <img src="photo17.jpg" alt="Souvenir 17" loading="lazy" decoding="async">
+        <img src="photo18.jpg" alt="Souvenir 18" loading="lazy" decoding="async">
+        <img src="photo19.jpg" alt="Souvenir 19" loading="lazy" decoding="async">
+        <img src="photo20.jpg" alt="Souvenir 20" loading="lazy" decoding="async">
+        <img src="photo21.jpg" alt="Souvenir 21" loading="lazy" decoding="async">
+        <img src="photo22.jpg" alt="Souvenir 22" loading="lazy" decoding="async">
+        <img src="photo23.jpg" alt="Souvenir 23" loading="lazy" decoding="async">
+        <img src="photo24.jpg" alt="Souvenir 24" loading="lazy" decoding="async">
+        <img src="photo25.jpg" alt="Souvenir 25" loading="lazy" decoding="async">
+        <img src="photo26.jpg" alt="Souvenir 26" loading="lazy" decoding="async">
+        <img src="photo27.jpg" alt="Souvenir 27" loading="lazy" decoding="async">
+        <img src="photo28.jpg" alt="Souvenir 28" loading="lazy" decoding="async">
+        <img src="photo29.jpg" alt="Souvenir 29" loading="lazy" decoding="async">
+        <img src="photo30.jpg" alt="Souvenir 30" loading="lazy" decoding="async">
+        <img src="photo31.jpg" alt="Souvenir 31" loading="lazy" decoding="async">
+        <img src="photo32.jpg" alt="Souvenir 32" loading="lazy" decoding="async">
+        <img src="photo33.jpg" alt="Souvenir 33" loading="lazy" decoding="async">
+        <img src="photo34.jpg" alt="Souvenir 34" loading="lazy" decoding="async">
+        <img src="photo35.jpg" alt="Souvenir 35" loading="lazy" decoding="async">
+        <img src="photo36.jpg" alt="Souvenir 36" loading="lazy" decoding="async">
+        <img src="photo37.jpg" alt="Souvenir 37" loading="lazy" decoding="async">
+        <img src="photo38.jpg" alt="Souvenir 38" loading="lazy" decoding="async">
+        <img src="photo39.jpg" alt="Souvenir 39" loading="lazy" decoding="async">
+        <img src="photo40.jpg" alt="Souvenir 40" loading="lazy" decoding="async">
+        <img src="photo41.jpg" alt="Souvenir 41" loading="lazy" decoding="async">
+        <img src="photo42.jpg" alt="Souvenir 42" loading="lazy" decoding="async">
+
+      </div>
+
+      <p id="galleryEmpty" hidden>
+        Nos souvenirs en images seront bientôt disponibles.
+      </p>
+
+    </section>
+
+    <!-- =================== SIGNATURE FINALE =================== -->
+
+    <footer>
+      codé avec amour - Katty et Paul
+    </footer>
+
+  </div>
+
+</main>
+
+<!-- =================== MUSIQUE =================== -->
+
+<audio id="audio" loop preload="none">
+
+  <source src="song.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- =================== JAVASCRIPT =================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // =================== OUVERTURE DU SITE ===================
+
+  const heartScreen = document.getElementById("heartScreen");
+  const heartButton = document.getElementById("heartButton");
+  const mainSite = document.getElementById("mainSite");
+  const heartsLayer = document.getElementById("hearts");
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  heartButton.addEventListener("click", () => {
+
+    heartButton.disabled = true;
+
+    mainSite.hidden = false;
+
+    mainSite.classList.add("visible");
+
+    heartScreen.classList.add("disappear");
+
+    document.body.classList.remove("accueil");
+
+    setTimeout(() => {
+
+      heartScreen.hidden = true;
+
+      heartScreen.style.display = "none";
+
+    }, reduceMotion.matches ? 0 : 800);
+
+    window.scrollTo(0,0);
+
+    document.getElementById("pageTitle").focus({
+      preventScroll:true
+    });
+
+    // Lancement des petits coeurs flottants
+
+    if(!reduceMotion.matches){
+
+      setInterval(spawnBackgroundHeart, 420);
+
+    }
+
+  }, {once:true});
+
+  // =================== COEURS FLOTTANTS ===================
+
+  function spawnBackgroundHeart(){
+
+    if(document.hidden || reduceMotion.matches) return;
+
+    const h = document.createElement("div");
+
+    h.className = "heart";
+
+    h.style.left = (Math.random() * 100) + "vw";
+
+    h.style.bottom = "-20px";
+
+    // Rose ancien, rose poudré et blanc
+
+    const colors = [
+      "#C9899D",
+      "#E8B4C4",
+      "#FFFFFF"
+    ];
+
+    h.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    heartsLayer.appendChild(h);
+
+    setTimeout(() => h.remove(), 9000);
+
+  }
+
+  // =================== DATES DES COMPTEURS ===================
+
+  // Date de notre rencontre : 25 août 2021
+
+  const rencontre = new Date(
+    "2021-08-25T00:00:00+02:00"
+  ).getTime();
+
+  // Date de notre mariage : 12 juin 2027
+
+  const mariage = new Date(
+    "2027-06-12T00:00:00+02:00"
+  ).getTime();
+
+  // =================== CALCUL DES COMPTEURS ===================
+
+  function formatTime(ms, ids){
+
+    const sec = Math.max(0, Math.floor(ms / 1000));
+
+    const values = [
+
+      Math.floor(sec / 86400),
+
+      Math.floor(sec / 3600) % 24,
+
+      Math.floor(sec / 60) % 60,
+
+      sec % 60
+
+    ];
+
+    ids.forEach((id, i) => {
+
+      document.getElementById(id).textContent =
+        i === 0
+          ? values[i]
+          : String(values[i]).padStart(2,"0");
+
+    });
+
+  }
+
+  function updateCounters(){
+
+    const now = Date.now();
+
+    // Compteur depuis notre rencontre
+
+    formatTime(
+
+      now - rencontre,
+
+      [
+        "days",
+        "hours",
+        "mins",
+        "secs"
+      ]
+
+    );
+
+    // Compte à rebours avant notre mariage
+
+    formatTime(
+
+      Math.ceil((mariage - now) / 1000) * 1000,
+
+      [
+        "weddingDays",
+        "weddingHours",
+        "weddingMins",
+        "weddingSecs"
+      ]
+
+    );
+
+    // Message affiché le jour du mariage
+
+    if(now >= mariage){
+
+      document.getElementById("countdownMessage").textContent =
+        "Le grand jour est arrivé !";
+
+    }
+
+  }
+
+  updateCounters();
+
+  setInterval(updateCounters, 1000);
+
+  // =================== AJOUT AU CALENDRIER ===================
+
+  // Génération automatique d'un fichier .ics
+  // La journée entière du mariage est réservée.
+
+  document.getElementById("btnCalendar")
+    .addEventListener("click", () => {
+
+      const timestamp = new Date()
+        .toISOString()
+        .replace(/[-:]/g,"")
+        .split(".")[0] + "Z";
+
+      const calendar = [
+
+        "BEGIN:VCALENDAR",
+
+        "VERSION:2.0",
+
+        "PRODID:-//Katty et Paul//Save the Date//FR",
+
+        "CALSCALE:GREGORIAN",
+
+        "BEGIN:VEVENT",
+
+        "UID:katty-paul-mariage-20270612@save-the-date",
+
+        "DTSTAMP:" + timestamp,
+
+        "DTSTART;VALUE=DATE:20270612",
+
+        "DTEND;VALUE=DATE:20270613",
+
+        "SUMMARY:Mariage de Katty et Paul",
+
+        "LOCATION:Quimperlé",
+
+        "DESCRIPTION:Save the Date - Les invitations arrivent très bientôt !",
+
+        "END:VEVENT",
+
+        "END:VCALENDAR",
+
+        ""
+
+      ].join("\r\n");
+
+      const icsFile = new Blob(
+
+        [calendar],
+
+        {
+          type:"text/calendar;charset=utf-8"
+        }
+
+      );
+
+      const url = URL.createObjectURL(icsFile);
+
+      const link = document.createElement("a");
+
+      link.href = url;
+
+      link.download = "Mariage-Katty-et-Paul.ics";
+
+      document.body.appendChild(link);
+
+      link.click();
+
+      link.remove();
+
+      setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+      }, 30000);
+
+    });
+
+  // =================== MUSIQUE ===================
+
+  const audio = document.getElementById("audio");
+
+  const btnMusic = document.getElementById("btnMusic");
+
+  const musicStatus = document.getElementById("musicStatus");
+
+  btnMusic.addEventListener("click", async () => {
+
+    try{
+
+      musicStatus.hidden = true;
+
+      if(audio.paused){
+
+        await audio.play();
+
+      }else{
+
+        audio.pause();
+
+      }
+
+    }catch(error){
+
+      musicStatus.textContent =
+        "La musique est momentanément indisponible.";
+
+      musicStatus.hidden = false;
+
+    }
+
+  });
+
+  // Modification du texte du bouton lorsque la musique est lancée
+
+  audio.addEventListener("play", () => {
+
+    btnMusic.textContent = "Pause musique";
+
+    btnMusic.setAttribute("aria-pressed","true");
+
+  });
+
+  audio.addEventListener("pause", () => {
+
+    btnMusic.textContent = "Musique";
+
+    btnMusic.setAttribute("aria-pressed","false");
+
+  });
+
+  // =================== GALERIE ===================
+
+  // Masquer automatiquement les photos manquantes
+
+  const photos = Array.from(
+    document.querySelectorAll(".gallery img")
+  );
+
+  function hideMissingPhoto(photo){
+
+    photo.hidden = true;
+
+    if(photos.every(img => img.hidden)){
+
+      document.getElementById("gallery").hidden = true;
+
+      document.getElementById("galleryEmpty").hidden = false;
+
+    }
+
+  }
+
+  photos.forEach(photo => {
+
+    photo.addEventListener("error", () => {
+
+      hideMissingPhoto(photo);
+
+    });
+
+    if(photo.complete && !photo.naturalWidth){
+
+      hideMissingPhoto(photo);
+
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
