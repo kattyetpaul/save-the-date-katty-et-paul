@@ -208,8 +208,6 @@ a:focus-visible{
 
 /* =================== ANNONCE DU MARIAGE =================== */
 
-/* Premier bloc entièrement transparent */
-
 .announcement{
   margin-top:0;
   text-align:center;
@@ -230,13 +228,23 @@ a:focus-visible{
   color:white;
 }
 
-/* Texte d'annonce */
+/* Texte "Nous nous marions !" et lieu "à Quimperlé" */
+/* Même police et même taille */
+
+.announcementText,
+.weddingLocation{
+  font-family:"LittleDaysLocal", Georgia, serif;
+  font-size:clamp(26px, 4vw, 36px);
+  font-weight:900;
+  color:white;
+}
 
 .announcementText{
   margin:20px 0 8px!important;
-  font-size:clamp(22px, 3vw, 30px);
-  font-weight:900;
-  color:white;
+}
+
+.weddingLocation{
+  margin:0 0 24px!important;
 }
 
 /* Date du mariage */
@@ -246,15 +254,6 @@ a:focus-visible{
   font-size:clamp(32px, 6vw, 58px);
   line-height:1.2;
   margin:12px 0;
-  font-weight:900;
-  color:white;
-}
-
-/* Lieu du mariage */
-
-.weddingLocation{
-  font-size:clamp(22px, 3vw, 30px);
-  margin:0 0 24px!important;
   font-weight:900;
   color:white;
 }
@@ -355,6 +354,16 @@ a.action:hover{
   font-size:17px;
 }
 
+/* "Plus que..." et "avant le grand jour !" */
+/* Même taille et même épaisseur */
+
+.card .countdownTitle,
+#countdownMessage{
+  font-family:"LittleDaysLocal", Georgia, serif;
+  font-size:clamp(25px, 3.2vw, 33px);
+  font-weight:normal;
+}
+
 #countdownMessage{
   margin-top:14px;
 }
@@ -378,15 +387,12 @@ a.action:hover{
 
 /* =================== GALERIE =================== */
 
-.nousDeux{
-  text-align:center;
-}
-
 .gallery{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:10px;
   align-items:start;
+  margin-top:26px;
 }
 
 .gallery img{
@@ -404,6 +410,7 @@ a.action:hover{
 #galleryEmpty{
   text-align:center;
   color:#665d62;
+  margin-top:20px;
 }
 
 /* =================== COEURS FLOTTANTS =================== */
@@ -571,7 +578,7 @@ footer{
   </p>
 
   <p class="heartSignature">
-    codé avec amour - Katty et Paul
+    codé avec amour : Katty et Paul
   </p>
 
 </div>
@@ -593,7 +600,7 @@ footer{
       </h1>
 
       <p class="announcementText">
-        Nous nous marions ! 
+        Nous nous marions !
       </p>
 
       <time class="weddingDate" datetime="2027-06-12">
@@ -603,8 +610,6 @@ footer{
       <p class="weddingLocation">
         à Quimperlé
       </p>
-
-     
 
       <div class="actions">
 
@@ -630,53 +635,15 @@ footer{
 
     </header>
 
-    <!-- =================== COMPTE A REBOURS MARIAGE =================== -->
-
-    <section class="card counterCard">
-
-      <h2>Plus que…</h2>
-
-      <div class="counter"
-           aria-label="Compte à rebours avant le mariage"
-           id="weddingCounter">
-
-        <div class="chip">
-          <b id="weddingDays">0</b>
-          <span>jours</span>
-        </div>
-
-        <div class="chip">
-          <b id="weddingHours">00</b>
-          <span>heures</span>
-        </div>
-
-        <div class="chip">
-          <b id="weddingMins">00</b>
-          <span>minutes</span>
-        </div>
-
-        <div class="chip">
-          <b id="weddingSecs">00</b>
-          <span>secondes</span>
-        </div>
-
-      </div>
-
-      <p id="countdownMessage">
-        avant le grand jour !
-      </p>
-
-    </section>
-
-    <!-- =================== INFORMATIONS POUR LES INVITES =================== -->
+    <!-- =================== BLOC 1 : PETIT MOT AUX INVITES =================== -->
 
     <section class="card contact">
 
-      <h2>Petit mot pour nos chers nos invités</h2>
+      <h2>Petit mot pour nos chers invités</h2>
 
       <p>
-        Les invitations arrivent bientôt mais en attendant, vous pouvez nous
-        contacter pour toute question ou précision (accompagnants, enfants, transports, logements...)
+        Les faire-part avec les détails de l'invitation arrivent bientôt
+        mais en attendant, vous pouvez nous contacter au besoin.
       </p>
 
       <p>
@@ -714,13 +681,11 @@ footer{
 
     </section>
 
-    <!-- =================== COMPTEUR DEPUIS NOTRE RENCONTRE =================== -->
+    <!-- =================== BLOC 2 : COMPTEUR ET GALERIE =================== -->
 
     <section class="card counterCard">
 
       <h2>Notre compteur depuis notre rencontre le 25 août 2021</h2>
-
-  
 
       <div class="counter"
            aria-label="Temps depuis notre rencontre">
@@ -747,58 +712,13 @@ footer{
 
       </div>
 
-    </section>
-
-    <!-- =================== GALERIE PHOTOS =================== -->
-
-    <section class="card">
-
-  
+      <!-- GALERIE DANS LE MEME BLOC -->
 
       <div class="gallery" id="gallery">
 
         <img src="photo1.jpg" alt="Souvenir 1" loading="lazy" decoding="async">
         <img src="photo2.jpg" alt="Souvenir 2" loading="lazy" decoding="async">
         <img src="photo3.jpg" alt="Souvenir 3" loading="lazy" decoding="async">
-        <img src="photo4.jpg" alt="Souvenir 4" loading="lazy" decoding="async">
-        <img src="photo5.jpg" alt="Souvenir 5" loading="lazy" decoding="async">
-        <img src="photo6.jpg" alt="Souvenir 6" loading="lazy" decoding="async">
-        <img src="photo7.jpg" alt="Souvenir 7" loading="lazy" decoding="async">
-        <img src="photo8.jpg" alt="Souvenir 8" loading="lazy" decoding="async">
-        <img src="photo9.jpg" alt="Souvenir 9" loading="lazy" decoding="async">
-        <img src="photo10.jpg" alt="Souvenir 10" loading="lazy" decoding="async">
-        <img src="photo11.jpg" alt="Souvenir 11" loading="lazy" decoding="async">
-        <img src="photo12.jpg" alt="Souvenir 12" loading="lazy" decoding="async">
-        <img src="photo13.jpg" alt="Souvenir 13" loading="lazy" decoding="async">
-        <img src="photo14.jpg" alt="Souvenir 14" loading="lazy" decoding="async">
-        <img src="photo15.jpg" alt="Souvenir 15" loading="lazy" decoding="async">
-        <img src="photo16.jpg" alt="Souvenir 16" loading="lazy" decoding="async">
-        <img src="photo17.jpg" alt="Souvenir 17" loading="lazy" decoding="async">
-        <img src="photo18.jpg" alt="Souvenir 18" loading="lazy" decoding="async">
-        <img src="photo19.jpg" alt="Souvenir 19" loading="lazy" decoding="async">
-        <img src="photo20.jpg" alt="Souvenir 20" loading="lazy" decoding="async">
-        <img src="photo21.jpg" alt="Souvenir 21" loading="lazy" decoding="async">
-        <img src="photo22.jpg" alt="Souvenir 22" loading="lazy" decoding="async">
-        <img src="photo23.jpg" alt="Souvenir 23" loading="lazy" decoding="async">
-        <img src="photo24.jpg" alt="Souvenir 24" loading="lazy" decoding="async">
-        <img src="photo25.jpg" alt="Souvenir 25" loading="lazy" decoding="async">
-        <img src="photo26.jpg" alt="Souvenir 26" loading="lazy" decoding="async">
-        <img src="photo27.jpg" alt="Souvenir 27" loading="lazy" decoding="async">
-        <img src="photo28.jpg" alt="Souvenir 28" loading="lazy" decoding="async">
-        <img src="photo29.jpg" alt="Souvenir 29" loading="lazy" decoding="async">
-        <img src="photo30.jpg" alt="Souvenir 30" loading="lazy" decoding="async">
-        <img src="photo31.jpg" alt="Souvenir 31" loading="lazy" decoding="async">
-        <img src="photo32.jpg" alt="Souvenir 32" loading="lazy" decoding="async">
-        <img src="photo33.jpg" alt="Souvenir 33" loading="lazy" decoding="async">
-        <img src="photo34.jpg" alt="Souvenir 34" loading="lazy" decoding="async">
-        <img src="photo35.jpg" alt="Souvenir 35" loading="lazy" decoding="async">
-        <img src="photo36.jpg" alt="Souvenir 36" loading="lazy" decoding="async">
-        <img src="photo37.jpg" alt="Souvenir 37" loading="lazy" decoding="async">
-        <img src="photo38.jpg" alt="Souvenir 38" loading="lazy" decoding="async">
-        <img src="photo39.jpg" alt="Souvenir 39" loading="lazy" decoding="async">
-        <img src="photo40.jpg" alt="Souvenir 40" loading="lazy" decoding="async">
-        <img src="photo41.jpg" alt="Souvenir 41" loading="lazy" decoding="async">
-        <img src="photo42.jpg" alt="Souvenir 42" loading="lazy" decoding="async">
 
       </div>
 
@@ -808,10 +728,50 @@ footer{
 
     </section>
 
+    <!-- =================== BLOC 3 : COMPTE A REBOURS MARIAGE =================== -->
+
+    <section class="card counterCard">
+
+      <h2 class="countdownTitle">
+        Plus que…
+      </h2>
+
+      <div class="counter"
+           aria-label="Compte à rebours avant le mariage"
+           id="weddingCounter">
+
+        <div class="chip">
+          <b id="weddingDays">0</b>
+          <span>jours</span>
+        </div>
+
+        <div class="chip">
+          <b id="weddingHours">00</b>
+          <span>heures</span>
+        </div>
+
+        <div class="chip">
+          <b id="weddingMins">00</b>
+          <span>minutes</span>
+        </div>
+
+        <div class="chip">
+          <b id="weddingSecs">00</b>
+          <span>secondes</span>
+        </div>
+
+      </div>
+
+      <p id="countdownMessage">
+        avant le grand jour !
+      </p>
+
+    </section>
+
     <!-- =================== SIGNATURE FINALE =================== -->
 
     <footer>
-      codé avec amour - Katty et Paul
+      codé avec amour : Katty et Paul
     </footer>
 
   </div>
