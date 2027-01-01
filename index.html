@@ -562,96 +562,6 @@ footer{
   display:none;
 }
 
-/* =================== GALERIE DE PHOTOS EN FORME DE COEUR =================== */
-
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-template-rows:repeat(4,auto);
-  column-gap:0;
-  row-gap:8px;
-  max-width:540px;
-  margin:30px auto 0;
-  justify-items:center;
-  align-items:center;
-}
-
-.gallery img{
-  width:calc(100% - 8px);
-  height:auto;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  border-radius:12px;
-  display:block;
-  border:none;
-}
-
-/* Première ligne : deux photos */
-
-.gallery img:nth-child(1){
-  grid-column:2 / span 4;
-  grid-row:1;
-}
-
-.gallery img:nth-child(2){
-  grid-column:8 / span 4;
-  grid-row:1;
-}
-
-/* Deuxième ligne : trois photos */
-
-.gallery img:nth-child(3){
-  grid-column:1 / span 4;
-  grid-row:2;
-}
-
-.gallery img:nth-child(4){
-  grid-column:5 / span 4;
-  grid-row:2;
-}
-
-.gallery img:nth-child(5){
-  grid-column:9 / span 4;
-  grid-row:2;
-}
-
-/* Troisième ligne : deux photos */
-
-.gallery img:nth-child(6){
-  grid-column:3 / span 4;
-  grid-row:3;
-}
-
-.gallery img:nth-child(7){
-  grid-column:7 / span 4;
-  grid-row:3;
-}
-
-/* Quatrième ligne : pointe du coeur */
-
-.gallery img:nth-child(8){
-  grid-column:5 / span 4;
-  grid-row:4;
-}
-
-.gallery img[hidden]{
-  display:none;
-}
-
-/* Adaptation sur téléphone */
-
-@media (max-width:600px){
-
-  .gallery{
-    row-gap:5px;
-  }
-
-  .gallery img{
-    width:calc(100% - 5px);
-    border-radius:8px;
-  }
-
-}
 
 </style>
 </head>
@@ -837,9 +747,7 @@ footer{
         <img src="photo3.jpg" alt="Souvenir 3" loading="lazy" decoding="async">
         <img src="photo4.jpg" alt="Souvenir 4" loading="lazy" decoding="async">
         <img src="photo5.jpg" alt="Souvenir 5" loading="lazy" decoding="async">
-        <img src="photo6.jpg" alt="Souvenir 6" loading="lazy" decoding="async">
-        <img src="photo7.jpg" alt="Souvenir 7" loading="lazy" decoding="async">
-        <img src="photo8.jpg" alt="Souvenir 8" loading="lazy" decoding="async">
+      
 
       </div>
 
