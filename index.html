@@ -836,6 +836,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     heartButton.disabled = true;
 
+     // Lancement automatique de la musique
+
+  audio.play().catch(() => {
+    musicStatus.textContent = "Cliquez sur Musique pour lancer la musique.";
+    musicStatus.hidden = false;
+  });
+
     mainSite.hidden = false;
 
     mainSite.classList.add("visible");
@@ -1115,13 +1122,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  audio.addEventListener("pause", () => {
+audio.addEventListener("pause", () => {
 
-    btnMusic.textContent = "Musique";
+  btnMusic.textContent = "Reprendre la musique";
 
-    btnMusic.setAttribute("aria-pressed","false");
+  btnMusic.setAttribute("aria-pressed","false");
 
-  });
+});
 
   // =================== GALERIE ===================
 
